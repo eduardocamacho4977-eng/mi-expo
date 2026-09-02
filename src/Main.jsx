@@ -1,11 +1,14 @@
 import React from 'react';
 import { SafeAreaView, StatusBar, StyleSheet } from 'react-native';
+import AppBar from './components/AppBar';
 import RepositoryList from './components/RepositoryList';
+import theme from './theme';
 
 const Main = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="dark-content" />
+      <StatusBar barStyle="light-content" backgroundColor={theme.colors.appBarBackground} />
+      <AppBar />
       <RepositoryList />
     </SafeAreaView>
   );
@@ -14,8 +17,7 @@ const Main = () => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#f0f4f8',
-    paddingTop: 8,
+    backgroundColor: theme.colors.mainBackground,
   },
 });
 
